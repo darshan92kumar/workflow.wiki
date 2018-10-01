@@ -55,6 +55,40 @@ ConditionalFlow conditionFlow = ConditionalFlow.Builder.aNewConditionalFlow()
         .otherwise(work3)
         .build();
 ```
+## Hedge fund example
+
+```
+@Test
+    public void defineWorkFlowHedgeFundAndExecuteIt() throws Exception {
+
+		HedgeFundWork work1 = new HedgeFundWork("Trader Raise Fund Request");
+		HedgeFundWork work2 = new HedgeFundWork("Research Analyst Approval");
+		HedgeFundWork work3 = new HedgeFundWork("Fund Manager Approval");
+		HedgeFundWork work4 = new HedgeFundWork("Division Head Approval");
+		HedgeFundWork work5 = new HedgeFundWork("Operations Approval");
+
+        WorkFlow workflow = aNewSequentialFlow()
+                .execute(aNewRepeatFlow()   // Start workflow with the request
+                            .named(work1.getName())  
+                            .build())
+                .then(aNewConditionalFlow()
+                        .execute(aNewParallelFlow()  // Execute approvals parallely
+                                    .named(work2.getName()+" and "+work3.getName())
+                                    .execute(work2, work3)
+                                    .build())
+                        .when(COMPLETED)  // when above completes execute next in hierarchy
+                        .then(work4)
+                        .when(COMPLETED) // when above completes execute next in hierarchy
+                        .then(work5)
+                        .build())
+                .build();
+
+        WorkFlowEngine workFlowEngine = aNewWorkFlowEngine().build();
+        WorkReport workReport = workFlowEngine.run(workflow);
+        System.out.println("workflow report = " + workReport);
+    }
+```
+ 
 ## Custom Flows
 
 Custom flows can be implemented using the ```WorkFlow``` interface. The ```WorkFlowEngine``` works against interfaces, so your implementation should be work without any issues
