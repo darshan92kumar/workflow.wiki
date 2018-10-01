@@ -1,4 +1,4 @@
-## Getting Started :
+## Getting Started
 1. use mvn install to build project or you can directly download the source as zip and import as project in eclipse.
 2. I used maven for sorting dependencies.
 3. mvn install will also run all the test cases.
