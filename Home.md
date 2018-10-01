@@ -43,3 +43,15 @@ SequentialFlow sequentialFlow = SequentialFlow .Builder.aNewSequentialFlow()
         .then(work3)
         .build();
 ```
+
+Conditional Flow will help us with some sort of condition based / rule based workflow execution.
+
+```
+ConditionalFlow conditionFlow = ConditionalFlow.Builder.aNewConditionalFlow()
+        .named("my conditional flow")
+        .execute(work1)
+        .when(WorkReportPredicate.COMPLETED)
+        .then(work2)
+        .otherwise(work3)
+        .build();
+```
