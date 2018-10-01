@@ -57,6 +57,7 @@ ConditionalFlow conditionFlow = ConditionalFlow.Builder.aNewConditionalFlow()
 ```
 ## Hedge fund example
 
+Below example shows us how to chain different flows together using sequential, parallel and conditional.
 ```
 @Test
     public void defineWorkFlowHedgeFundAndExecuteIt() throws Exception {
