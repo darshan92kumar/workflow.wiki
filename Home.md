@@ -1,0 +1,44 @@
+## Getting Started :
+1. use mvn install to build project or you can directly download the source as zip and import as project in eclipse.
+2. I used maven for sorting dependencies.
+
+
+## Defining Work
+```
+public interface Work extends Callable<WorkReport> {
+
+    String getName();
+
+    WorkReport call();
+}
+```
+
+## Defining Workflow
+
+```
+public interface WorkFlow extends Work {
+
+}
+```
+
+I have created 3 implementations of workflow :
+1. Sequential
+2. Conditional
+3. Parallel
+
+To create a parallel flow we can use parallel flow builder
+```
+ParallelFlow parallelFlow = ParallelFlow .Builder.aNewParallelFlow()
+        .named("execute 'work1', 'work2' and 'work3' in parallel")
+        .execute(work1, work2, work3)
+        .build();
+```
+The parallel flow builder can be combined with sequential flow so that we achieve a hierarchy of workflows.
+```
+SequentialFlow sequentialFlow = SequentialFlow .Builder.aNewSequentialFlow()
+        ..named("execute 'work1', 'work2' and 'work3' in sequence")
+        .execute(work1)
+        .then(work2)
+        .then(work3)
+        .build();
+```
