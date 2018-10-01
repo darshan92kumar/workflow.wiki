@@ -55,6 +55,9 @@ ConditionalFlow conditionFlow = ConditionalFlow.Builder.aNewConditionalFlow()
         .otherwise(work3)
         .build();
 ```
+## Custom Flows
+
+Custom flows can be implemented using the ```WorkFlow``` interface. The ```WorkFlowEngine``` works against interfaces, so your implementation should be work without any issues
 
 ## Reporting
 
