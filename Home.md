@@ -55,3 +55,14 @@ ConditionalFlow conditionFlow = ConditionalFlow.Builder.aNewConditionalFlow()
         .otherwise(work3)
         .build();
 ```
+
+## Reporting
+
+I am using future task in executor framework to write a very basic reporting code.
+```
+public interface WorkReport {
+    WorkStatus getStatus();
+
+    Throwable getError();
+}
+```
